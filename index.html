@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fransid · Exercice passé composé · Sid KHALIFA</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --primary: #0b3c7d;
+      --accent: #ff5e5b;
+      --accent-soft: #ffd7d5;
+      --bg: #f1f5ff;
+      --card: #ffffff;
+      --green: #2b9348;
+      --orange: #f08a24;
+      --red: #c1121f;
+      --text: #122543;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #ffffff, var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container {
+      width: min(100%, 1100px);
+      margin: 0 auto;
+      padding: clamp(1rem, 4vw, 3rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+    .logo-block {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 1.25rem;
+      padding: 1.25rem 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      box-shadow: 0 18px 45px rgba(11, 60, 125, 0.15);
+    }
+    .logo-block img {
+      width: 145px;
+      max-width: 45%;
+      object-fit: contain;
+      border-radius: 0.75rem;
+      background: #fff;
+      padding: 0.35rem;
+    }
+    #logoFallback {
+      display: none;
+      background: #fff;
+      border-radius: 1rem;
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--primary);
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      font-family: "Poppins", sans-serif;
+    }
+    #logoFallback .logo-icon {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    #logoFallback .tagline {
+      font-size: 0.85rem;
+      color: #555;
+      margin: 0;
+    }
+    .logo-text h1 {
+      margin: 0;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      color: var(--primary);
+    }
+    .logo-text p {
+      margin: 0.3rem 0 0;
+      color: #476285;
+      font-size: 1rem;
+    }
+    .intro {
+      background: #fff;
+      border-radius: 1.25rem;
+      padding: clamp(1rem, 3vw, 1.75rem);
+      box-shadow: 0 10px 30px rgba(12, 60, 120, 0.08);
+    }
+    .intro h2 {
+      margin-top: 0;
+      color: var(--primary);
+   
+    }
+    .intro ul {
+      padding-left: 1.2rem;
+      margin: 0.75rem 0 0;
+      display: grid;
+      gap: 0.25rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      padding: 1rem 1.25rem;
+      border-radius: 1rem;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+    }
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.65rem 1.4rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    button.primary {
+      background: linear-gradient(135deg, var(--primary), #1d62c2);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(13, 60, 125, 0.25);
+    }
+    button.ghost {
+      background: #e6eeff;
+      color: var(--primary);
+      border: 1px solid rgba(11, 60, 125, 0.2);
+    }
+    button:hover {
+      transform: translateY(-2px);
+    }
+    #results {
+      font-weight: 600;
+      color: var(--primary);
+    }
+    #summary {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #4b5f7d;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .phrase-card {
+      background: var(--card);
+      border-radius: 1.1rem;
+      padding: 1rem;
+      box-shadow: 0 8px 22px rgba(6, 24, 44, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      min-height: 190px;
+    }
+    .present {
+      margin: 0;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 0.65rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    input[type="text"] {
+      border-radius: 0.8rem;
+      border: 2px solid transparent;
+      background: #f5f7ff;
+      padding: 0.65rem 0.85rem;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border 0.2s, background 0.2s;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(13, 60, 125, 0.12);
+    }
+    input.correct {
+      border-color: var(--green);
+      background: #effaf3;
+    }
+    input.incorrect {
+      border-color: var(--red);
+      background: #fff2f2;
+    }
+    input.pending {
+      border-color: var(--orange);
+      background: #fff7ec;
+    }
+    .feedback {
+      margin: 0;
+      min-height: 2.3em;
+      font-size: 0.92rem;
+      color: #374b63;
+      line-height: 1.3;
+    }
+    .feedback .expected {
+      font-weight: 600;
+      color: var(--primary);
+    }
+    details {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+    }
+    details summary {
+      cursor: pointer;
+      font-weight: 600;
+      outline: none;
+    }
+    details ol {
+      margin: 0.75rem 0 0;
+      padding-left: 1.25rem;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #577195;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 640px) {
+      .logo-block {
+        justify-content: center;
+        text-align: center;
+      }
+      .controls {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .controls-group {
+        width: 100%;
+        justify-content: center;
+      }
+      .controls p {
+        width: 100%;
+        text-align: center;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="logo-block">
+      <img src="logo-fransid.jpeg.jpg" alt="Logo Fransid cours de français" loading="lazy" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+      <div id="logoFallback">
+        <span class="logo-icon">FS</span>
+        <strong>Fransid</strong>
+        <p class="tagline">cours de français</p>
+        <p class="tagline">Sid · KHALIFA</p>
+      </div>
+      <div class="logo-text">
+        <h1>Fransid · CM2</h1>
+        <p>Exercice interactif de Sid KHALIFA — Présent ➜ Passé composé</p>
+      </div>
+    </header>
+
+    <section class="intro">
+      <h2>🎯 Objectif</h2>
+      <p>Transfère chaque phrase du présent au passé composé en choisissant le bon auxiliaire (avoir ou être) et le participe passé adapté. N’hésite pas à relire la phrase pour repérer les indices d’accord.</p>
+      <ul>
+        <li>🧠 20 phrases couvrant les trois groupes verbaux.</li>
+        <li>🖊️ Tape ta réponse, clique sur <strong>Vérifier</strong> et observe le retour instantané.</li>
+        <li>📘 Besoin d’aide ? Ouvre les solutions à la fin pour te corriger.</li>
+      </ul>
+    </section>
+
+    <section class="controls">
+      <div class="controls-group">
+        <button type="button" class="primary" id="check">Vérifier</button>
+        <button type="button" class="ghost" id="reset">Réinitialiser</button>
+      </div>
+      <div>
+        <p id="results">Score : 0 / 20</p>
+        <p id="summary">Conseil : choisis l’auxiliaire (avoir ou être) puis ajoute le participe passé.</p>
+      </div>
+    </section>
+
+    <section class="exercise-grid" id="exercise"></section>
+
+    <details>
+      <summary>Afficher toutes les solutions</summary>
+      <ol>
+        <li>Je mange une pomme. → J'ai mangé une pomme.</li>
+        <li>Nous finissons nos devoirs. → Nous avons fini nos devoirs.</li>
+        <li>Ils prennent le bus. → Ils ont pris le bus.</li>
+        <li>Tu choisis un livre. → Tu as choisi un livre.</li>
+        <li>Elle va à l'école. → Elle est allée à l'école.</li>
+        <li>Vous dites la vérité. → Vous avez dit la vérité.</li>
+        <li>On écrit une lettre. → On a écrit une lettre.</li>
+        <li>Je bois un chocolat chaud. → J'ai bu un chocolat chaud.</li>
+        <li>Nous lisons un poème. → Nous avons lu un poème.</li>
+        <li>Tu dors tôt. → Tu as dormi tôt.</li>
+        <li>Elles viennent au musée. → Elles sont venues au musée.</li>
+        <li>Il met la table. → Il a mis la table.</li>
+        <li>Je fais un gâteau. → J'ai fait un gâteau.</li>
+        <li>Vous voyez un film. → Vous avez vu un film.</li>
+        <li>Nous entendons un bruit. → Nous avons entendu un bruit.</li>
+        <li>Il court dans le parc. → Il a couru dans le parc.</li>
+        <li>Tu apprends la chanson. → Tu as appris la chanson.</li>
+        <li>Elles reçoivent un cadeau. → Elles ont reçu un cadeau.</li>
+        <li>Nous arrivons tôt. → Nous sommes arrivés tôt.</li>
+        <li>Il descend de l'autobus. → Il est descendu de l'autobus.</li>
+      </ol>
+    </details>
+
+    <footer>Créé par Sid KHALIFA pour Fransid – cours de français CM2. Bon voyage dans le temps verbal ✨</footer>
+  </div>
+
+  <script>
+    const phrases = [
+      { present: "Je mange une pomme.", past: "J'ai mangé une pomme." },
+      { present: "Nous finissons nos devoirs.", past: "Nous avons fini nos devoirs." },
+      { present: "Ils prennent le bus.", past: "Ils ont pris le bus." },
+      { present: "Tu choisis un livre.", past: "Tu as choisi un livre." },
+      { present: "Elle va à l'école.", past: "Elle est allée à l'école." },
+      { present: "Vous dites la vérité.", past: "Vous avez dit la vérité." },
+      { present: "On écrit une lettre.", past: "On a écrit une lettre." },
+      { present: "Je bois un chocolat chaud.", past: "J'ai bu un chocolat chaud." },
+      { present: "Nous lisons un poème.", past: "Nous avons lu un poème." },
+      { present: "Tu dors tôt.", past: "Tu as dormi tôt." },
+      { present: "Elles viennent au musée.", past: "Elles sont venues au musée." },
+      { present: "Il met la table.", past: "Il a mis la table." },
+      { present: "Je fais un gâteau.", past: "J'ai fait un gâteau." },
+      { present: "Vous voyez un film.", past: "Vous avez vu un film." },
+      { present: "Nous entendons un bruit.", past: "Nous avons entendu un bruit." },
+      { present: "Il court dans le parc.", past: "Il a couru dans le parc." },
+      { present: "Tu apprends la chanson.", past: "Tu as appris la chanson." },
+      { present: "Elles reçoivent un cadeau.", past: "Elles ont reçu un cadeau." },
+      { present: "Nous arrivons tôt.", past: "Nous sommes arrivés tôt." },
+      { present: "Il descend de l'autobus.", past: "Il est descendu de l'autobus." }
+    ];
+
+    const exercise = document.getElementById("exercise");
+    const results = document.getElementById("results");
+    const summary = document.getElementById("summary");
+    const total = phrases.length;
+    const defaultSummary = "Conseil : choisis l’auxiliaire (avoir ou être) puis ajoute le participe passé.";
+    summary.textContent = defaultSummary;
+
+    phrases.forEach((item, index) => {
+      const card = document.createElement("article");
+      card.className = "phrase-card";
+
+      const present = document.createElement("p");
+      present.className = "present";
+      const badge = `<span class="badge">${String(index + 1).padStart(2, "0")}</span>`;
+      present.innerHTML = `${badge}${item.present}`;
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.id = `answer-${index}`;
+      input.dataset.index = index;
+      input.placeholder = "Écris la phrase au passé composé…";
+      input.setAttribute("aria-label", `Phrase ${index + 1} au passé composé`);
+
+      const feedback = document.createElement("p");
+      feedback.className = "feedback";
+      feedback.id = `feedback-${index}`;
+      feedback.setAttribute("aria-live", "polite");
+
+      input.addEventListener("input", () => {
+        input.classList.remove("correct", "incorrect", "pending");
+        feedback.textContent = "";
+      });
+
+      card.append(present, input, feedback);
+      exercise.appendChild(card);
+    });
+
+    function sanitize(str) {
+      return str
+        .toLowerCase()
+        .replace(/’/g, "'")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9'\s-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function updateSummary(score) {
+      const ratio = score / total;
+      if (score === total) {
+        summary.textContent = "🌟 Parfait ! Tu maîtrises le passé composé comme un pro temporel.";
+      } else if (ratio >= 0.75) {
+        summary.textContent = "👏 Super rythme ! Encore quelques ajustements et ce sera carton plein.";
+      } else if (ratio >= 0.5) {
+        summary.textContent = "💪 Continue : vérifie l’auxiliaire et la terminaison du participe passé.";
+      } else {
+        summary.textContent = "🔎 Astuce : commence par écrire l’auxiliaire puis transforme le verbe.";
+      }
+    }
+
+    document.getElementById("check").addEventListener("click", () => {
+      let score = 0;
+      phrases.forEach((item, index) => {
+        const input = document.getElementById(`answer-${index}`);
+        const feedback = document.getElementById(`feedback-${index}`);
+        const userAnswer = input.value;
+        input.classList.remove("correct", "incorrect", "pending");
+
+        if (!userAnswer.trim()) {
+          feedback.textContent = "🟡 À toi de jouer : complète la phrase.";
+          input.classList.add("pending");
+          return;
+        }
+
+        const correct = sanitize(userAnswer) === sanitize(item.past);
+        if (correct) {
+          score++;
+          feedback.textContent = "✅ Bravo, transformation réussie !";
+          input.classList.add("correct");
+        } else {
+          feedback.innerHTML = `❌ Essaie encore.<br><span class="expected">Réponse attendue : ${item.past}</span>`;
+          input.classList.add("incorrect");
+        }
+      });
+      results.textContent = `Score : ${score} / ${total}`;
+      updateSummary(score);
+    });
+
+    document.getElementById("reset").addEventListener("click", () => {
+      document.querySelectorAll("#exercise input").forEach(input => {
+        input.value = "";
+        input.classList.remove("correct", "incorrect", "pending");
+      });
+      document.querySelectorAll(".feedback").forEach(feedback => {
+        feedback.textContent = "";
+      });
+      results.textContent = `Score : 0 / ${total}`;
+      summary.textContent = defaultSummary;
+    });
+  </script>
+</body>
+</html>
